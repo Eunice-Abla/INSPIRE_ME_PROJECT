@@ -1,0 +1,76 @@
+<div class="accueil-container">
+    <div class="hero-section">
+        <h1>Inspire Me</h1>
+        <p class="subtitle">Votre dose quotidienne d'inspiration</p>
+    </div>
+
+    <div class="citation-container" *ngIf="currentCitation">
+        <app-citation-card [citation]="currentCitation" (toggleFavori)="onToggleFavori($event)">
+        </app-citation-card>
+
+        <button class="btn btn-primary" (click)="genererNouvelleCitation()">
+            Nouvelle Citation
+        </button>
+    </div>
+
+    <!-- Section NOTRE AVENTURE -->
+    <section class="adventure-section">
+        <h2>NOTRE AVENTURE</h2>
+
+        <div class="timeline">
+            <div class="timeline-item" *ngFor="let event of timelineEvents">
+                <span class="year">{{ event.year }}</span>
+                <div class="content">
+                    <h3>{{ event.title }}</h3>
+                    <p>{{ event.desc }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-text">
+            <p>C'était un soir de doute, de ceux où l'on se sent seul face à ses questions. Je ne savais plus vers quoi
+                me tourner, aucune main tendue, aucune voix pour me guider. Perdu dans mes pensées, j'ai écrit un petit
+                texte, quelques mots simples, et je l'ai posé sur les réseaux sociaux comme on lance une bouteille à la
+                mer.</p>
+
+            <p>Le lendemain, un message. Puis deux. Dix. Cent. Des inconnus me disant que ces mots leur avaient fait du
+                bien, que ça résonnait en eux. Cette petite citation que j'avais écrite pour moi avait traversé des
+                écrans, touché des cœurs, allumé des sourires. Elle m'avait sauvé sans que je le sache, et elle sauvait
+                d'autres âmes au passage.</p>
+
+            <p>Alors j'ai compris. Les mots ont ce pouvoir magique de voyager, de guérir, de rassembler. InspireMe est
+                né de cette révélation : offrir à chacun la chance de déposer ses propres mots, ceux qui l'ont porté,
+                ceux qui pourraient porter quelqu'un d'autre.</p>
+
+            <p>Aujourd'hui, ce ne sont plus mes mots que vous lisez. Ce sont les vôtres. Chaque citation ajoutée est une
+                âme qui s'ouvre, chaque cœur posé est une main tendue, chaque partage est un pont entre deux humains qui
+                ne se connaîtront peut-être jamais mais qui, l'espace d'une lecture, respireront ensemble.</p>
+
+            <p class="highlight">Nous ne sommes qu'une plateforme. Vous êtes l'histoire.</p>
+
+            <p class="signature">— Eunice Abla HAGBEGNON</p>
+        </div>
+    </section>
+
+    <!-- Section TÉMOIGNAGES -->
+    <section class="testimonials-section">
+        <h2>ILS NOUS ONT INSPIRÉS</h2>
+
+        <div class="carousel-container">
+            <button class="nav-btn prev" (click)="prevTestimonial()">&#10094;</button>
+
+            <div class="testimonial-card">
+                <p class="quote">"{{ temoignages[currentTestimonialIndex].text }}"</p>
+                <p class="author">- {{ temoignages[currentTestimonialIndex].author }}</p>
+            </div>
+
+            <button class="nav-btn next" (click)="nextTestimonial()">&#10095;</button>
+        </div>
+
+        <div class="indicators">
+            <span *ngFor="let t of temoignages; let i = index" [class.active]="i === currentTestimonialIndex"
+                (click)="currentTestimonialIndex = i"></span>
+        </div>
+    </section>
+
+</div>

@@ -1,0 +1,18 @@
+<nav class="navbar" [class.dark-nav]="isDarkMode">
+    <div class="nav-container">
+        <h2 class="logo" routerLink="/">InspireMe</h2>
+        <div class="nav-links">
+            <!-- les liens de navigation -->
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Accueil</a>
+            <a routerLink="/add" routerLinkActive="active">Nouvelle Citation</a>
+            <a routerLink="/profile" routerLinkActive="active">Profil</a>
+            <a routerLink="/contact" routerLinkActive="active">Contact</a>
+            <a routerLink="/donate" routerLinkActive="active">Donate</a>
+
+            <button class="theme-toggle" (click)="toggleDarkMode()"
+                [title]="isDarkMode ? 'Passer en mode clair' : 'Passer en mode sombre'">
+                {{ isDarkMode ? '☀️' : '🌙' }}
+            </button>
+        </div>
+    </div>
+</nav>

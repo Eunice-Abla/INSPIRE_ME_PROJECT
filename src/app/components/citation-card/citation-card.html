@@ -1,0 +1,28 @@
+<div class="citation-card fade-in" [class.favorite]="citation.estFavori">
+    <div class="card-content">
+        <p class="citation-text">"{{ citation.texte }}"</p>
+        <div class="citation-meta">
+            <span class="citation-author">- {{ citation.auteur }}</span>
+            <span class="citation-date">{{ citation.date | date:'mediumDate' }}</span>
+        </div>
+    </div>
+
+    <div class="card-actions-container">
+        <div class="share-buttons">
+            <button class="btn-icon share twitter" (click)="share('twitter')" title="Partager sur Twitter">𝕏</button>
+            <button class="btn-icon share facebook" (click)="share('facebook')" title="Partager sur Facebook">f</button>
+            <button class="btn-icon share whatsapp" (click)="share('whatsapp')" title="Partager sur WhatsApp">W</button>
+        </div>
+
+        <div class="card-actions">
+            <button class="btn-icon" (click)="onToggleFavori()"
+                [title]="citation.estFavori ? 'Retirer des favoris' : 'Ajouter aux favoris'">
+                <i class="heart-icon" [class.filled]="citation.estFavori">♥</i>
+            </button>
+            <button *ngIf="citation.estPersonnelle" class="btn-icon delete" (click)="onDelete()" title="Supprimer">
+                <!-- Icône de poubelle -->
+                <i class="trash-icon">🗑️</i>
+            </button>
+        </div>
+    </div>
+</div>

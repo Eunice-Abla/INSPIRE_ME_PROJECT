@@ -1,0 +1,58 @@
+.profil-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+
+    .header {
+        margin-bottom: 30px;
+        text-align: center;
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+
+            .btn-filter {
+                background: none;
+                border: 2px solid #ddd;
+                padding: 8px 16px;
+                border-radius: 20px;
+                cursor: pointer;
+                font-weight: 500;
+                color: #555;
+                transition: all 0.3s;
+
+                &:hover {
+                    border-color: #007bff;
+                    color: #007bff;
+                }
+
+                &.active {
+                    background-color: #007bff;
+                    border-color: #007bff;
+                    color: white;
+                }
+            }
+        }
+    }
+
+    .citations-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        .empty-state {
+            text-align: center;
+            color: #777;
+            padding: 40px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+    }
+}

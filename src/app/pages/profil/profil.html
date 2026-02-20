@@ -1,0 +1,22 @@
+<div class="profil-container">
+    <div class="header">
+        <h2>Mon Profil</h2>
+        <div class="filters">
+            <button class="btn-filter" [class.active]="currentFilter === 'all'" (click)="setFilter('all')">Tout</button>
+            <button class="btn-filter" [class.active]="currentFilter === 'favorites'"
+                (click)="setFilter('favorites')">Favoris</button>
+            <button class="btn-filter" [class.active]="currentFilter === 'personal'" (click)="setFilter('personal')">Mes
+                Citations</button>
+        </div>
+    </div>
+
+    <div class="citations-list">
+        <app-citation-card *ngFor="let citation of filteredCitations" [citation]="citation"
+            (toggleFavori)="onToggleFavori($event)" (delete)="onDelete($event)">
+        </app-citation-card>
+
+        <div *ngIf="filteredCitations.length === 0" class="empty-state">
+            <p>Aucune citation trouvée pour ce filtre.</p>
+        </div>
+    </div>
+</div>

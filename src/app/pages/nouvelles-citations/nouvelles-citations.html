@@ -1,0 +1,22 @@
+<div class="add-citation-container">
+    <h2>Créer une nouvelle citation</h2>
+    <form [formGroup]="citationForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label for="texte">Citation</label>
+            <textarea id="texte" formControlName="texte" rows="4" placeholder="Entrez la citation..."></textarea>
+            <div *ngIf="citationForm.get('texte')?.invalid && citationForm.get('texte')?.touched" class="error-msg">
+                Le texte est requis (min 5 caractères).
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="auteur">Auteur</label>
+            <input type="text" id="auteur" formControlName="auteur" placeholder="Entrez l'auteur...">
+            <div *ngIf="citationForm.get('auteur')?.invalid && citationForm.get('auteur')?.touched" class="error-msg">
+                L'auteur est requis (min 2 caractères).
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="citationForm.invalid">Ajouter</button>
+    </form>
+</div>

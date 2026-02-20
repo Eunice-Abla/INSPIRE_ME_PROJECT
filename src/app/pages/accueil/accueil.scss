@@ -1,0 +1,219 @@
+.accueil-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+
+    .hero-section {
+        margin-bottom: 40px;
+
+        h1 {
+            font-size: 3rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+        }
+    }
+
+    .citation-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 60px;
+
+        app-citation-card {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+
+            &:hover {
+                background-color: #0056b3;
+            }
+        }
+    }
+
+    /* Section NOTRE AVENTURE */
+    .adventure-section {
+        margin-bottom: 60px;
+        text-align: left;
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: 15px;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: #e0e0e0;
+                z-index: 0;
+            }
+
+            .timeline-item {
+                position: relative;
+                z-index: 1;
+                background: #f4f6f9;
+                /* Match body bg */
+                padding: 0 10px;
+                text-align: center;
+                flex: 1;
+
+                .year {
+                    display: inline-block;
+                    background: #007bff;
+                    color: white;
+                    padding: 5px 15px;
+                    border-radius: 20px;
+                    font-weight: bold;
+                    margin-bottom: 10px;
+                }
+
+                h3 {
+                    font-size: 1.1rem;
+                    margin: 5px 0;
+                    color: #333;
+                }
+
+                p {
+                    font-size: 0.9rem;
+                    color: #666;
+                }
+            }
+        }
+
+        .story-text {
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #444;
+            font-size: 1.05rem;
+
+            p {
+                margin-bottom: 1.5rem;
+            }
+
+            .highlight {
+                font-weight: bold;
+                color: #007bff;
+                font-size: 1.2rem;
+                text-align: center;
+                margin-top: 2rem;
+            }
+
+            .signature {
+                text-align: right;
+                font-weight: bold;
+                font-style: italic;
+                margin-top: 2rem;
+                color: #333;
+            }
+        }
+    }
+
+    /* Section TÉMOIGNAGES */
+    .testimonials-section {
+        margin-bottom: 40px;
+
+        h2 {
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .carousel-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+
+            .testimonial-card {
+                background: white;
+                padding: 40px;
+                border-radius: 10px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+                max-width: 600px;
+                min-height: 150px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                margin: 0 20px;
+
+                .quote {
+                    font-size: 1.2rem;
+                    font-style: italic;
+                    color: #555;
+                    margin-bottom: 20px;
+                }
+
+                .author {
+                    font-weight: bold;
+                    color: #007bff;
+                }
+            }
+
+            .nav-btn {
+                background: none;
+                border: none;
+                font-size: 3rem;
+                color: #ccc;
+                cursor: pointer;
+                transition: color 0.3s;
+                padding: 0 10px;
+                user-select: none;
+
+                &:hover {
+                    color: #007bff;
+                }
+            }
+        }
+
+        .indicators {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+
+            span {
+                width: 10px;
+                height: 10px;
+                background-color: #ddd;
+                border-radius: 50%;
+                cursor: pointer;
+                transition: background-color 0.3s;
+
+                &.active {
+                    background-color: #007bff;
+                }
+            }
+        }
+    }
+}
